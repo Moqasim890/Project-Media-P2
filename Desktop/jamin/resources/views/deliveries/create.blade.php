@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nieuwe levering</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-4">
+    <div class="container">
+        <h1>Nieuwe levering voor: {{ $product->Naam }}</h1>
+        <form action="{{ route('deliveries.store', $product->Id) }}" method="POST">
+            @csrf
+            <div class="mb-3">
+                <label class="form-label">Leverancier</label>
+                <select name="LeverancierId" class="form-control" required>
+                    @foreach($leveranciers as $l)
+                        <option value="{{ $l->Id }}">{{ $l->Naam }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Datum levering</label>
+                <input type="date" name="DatumLevering" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Aantal</label>
+                <input type="number" name="Aantal" class="form-control" min="1" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Datum eerstvolgende levering</label>
+                <input type="date" name="DatumEerstVolgendeLevering" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Opmerking</label>
+                <textarea name="Opmerking" class="form-control"></textarea>
+            </div>
+            <button class="btn btn-primary">Opslaan</button>
+            <a href="{{ route('magazijn.levering-info', $product->Id) }}" class="btn btn-secondary">Annuleren</a>
+        </form>
+    </div>
+</body>
+</html>

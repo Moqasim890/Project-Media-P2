@@ -1,0 +1,11 @@
+DROP PROCEDURE IF EXISTS sp_DeleteProduct;
+
+DELIMITER $$
+
+CREATE PROCEDURE sp_DeleteProduct(IN p_Id INT)
+BEGIN
+    DELETE FROM Product WHERE Id = p_Id;
+    SELECT ROW_COUNT() AS Affected;
+END$$
+
+DELIMITER ;
